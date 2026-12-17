@@ -1,0 +1,25 @@
+{
+  "best_model": "xgboost",
+  "feature_names": [
+    "url_length",
+    "domain_length",
+    "num_subdomains",
+    "num_dots",
+    "num_hyphens",
+    "num_special_chars",
+    "has_ip_address",
+    "suspicious_keyword_count",
+    "url_entropy",
+    "domain_entropy",
+    "path_length",
+    "query_param_count",
+    "is_https",
+    "is_punycode",
+    "digit_ratio",
+    "letter_ratio",
+    "has_at_symbol",
+    "has_double_slash_in_path",
+    "tld_length",
+    "is_suspicious_tld"
+  ]
+}

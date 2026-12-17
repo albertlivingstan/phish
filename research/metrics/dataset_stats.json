@@ -1,0 +1,32 @@
+{
+  "initial_raw_rows": 278048,
+  "missing_urls": 0,
+  "valid_url_rows": 278048,
+  "deduplicated_rows": 274880,
+  "duplicates_removed": 3168,
+  "sampled_dataset_rows": 40000,
+  "unique_registered_domains": 27891,
+  "train_test_domain_overlap": 0,
+  "splits": {
+    "train": {
+      "total": 28949,
+      "phishing": 15200,
+      "legitimate": 13749
+    },
+    "val": {
+      "total": 4941,
+      "phishing": 1974,
+      "legitimate": 2967
+    },
+    "test_unseen_domains": {
+      "total": 6110,
+      "phishing": 3203,
+      "legitimate": 2907
+    },
+    "temporal_holdout": {
+      "total": 598,
+      "phishing": 299,
+      "legitimate": 299
+    }
+  }
+}

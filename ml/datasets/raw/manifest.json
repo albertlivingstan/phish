@@ -1,0 +1,21 @@
+{
+  "acquired_at": "2026-12-11T14:28:15.481599+00:00",
+  "sources": [
+    {
+      "source": "UCI PhiUSIIL",
+      "status": "downloaded",
+      "path": "/Users/albert/IdeaProjects/phish/ml/datasets/raw/uci_phiusiil.csv"
+    },
+    {
+      "source": "OpenPhish",
+      "status": "downloaded",
+      "count": 300,
+      "path": "/Users/albert/IdeaProjects/phish/ml/datasets/raw/openphish_feed.txt"
+    },
+    {
+      "source": "PhishTank",
+      "status": "downloaded",
+      "path": "/Users/albert/IdeaProjects/phish/ml/datasets/raw/phishtank_online.csv"
+    }
+  ]
+}
