@@ -1,7 +1,18 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { AlertCircle, Globe, Lock, Search, ShieldCheck, Loader2 } from 'lucide-react';
+import {
+  AlertCircle,
+  Code2,
+  FileCode,
+  Globe,
+  Layers,
+  Lock,
+  Radar,
+  Search,
+  ShieldCheck,
+  Loader2,
+} from 'lucide-react';
 import { api } from '../api/client';
 import { RiskScoreBar, VerdictBadge } from '../components/RiskBadge';
 import { AttackAnatomyVisualizer, LiveScanPipeline } from '../components/ThreatTraceAnimation';
@@ -51,7 +62,7 @@ export const ScannerPage: React.FC<ScannerPageProps> = ({ onScanComplete, latest
       <div>
         <h1 className="text-2xl font-semibold text-white tracking-tight">URL Security Scanner</h1>
         <p className="text-sm text-zinc-400 mt-1">
-          Real-time hybrid analysis combining XGBoost, CharCNN-BiLSTM, SHAP/LIME, DNS/TLS/WHOIS, and Threat Intelligence.
+          Real-time hybrid analysis combining XGBoost, CharCNN-BiLSTM, SHAP/LIME, DNS/TLS/WHOIS, Static HTML Inspection, and Threat Intelligence.
         </p>
       </div>
 
@@ -104,8 +115,9 @@ export const ScannerPage: React.FC<ScannerPageProps> = ({ onScanComplete, latest
         <div className="space-y-6">
           <AttackAnatomyVisualizer result={result} />
 
+          {/* Detection Verdict & Evidence-Aware Risk Score */}
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
-            <div className="soc-card p-5 lg:col-span-2 space-y-3">
+            <div className="soc-card p-5 lg:col-span-2 space-y-4">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <span className="text-xs font-medium uppercase tracking-wider text-zinc-400">
                   Detection Verdict
@@ -113,7 +125,7 @@ export const ScannerPage: React.FC<ScannerPageProps> = ({ onScanComplete, latest
                 <VerdictBadge verdict={result.verdict} />
               </div>
               <div className="font-mono text-sm text-zinc-200 break-all">{result.url}</div>
-              <div className="grid grid-cols-3 gap-3 pt-2 text-xs">
+              <div className="grid grid-cols-3 gap-3 text-xs">
                 <div className="p-3 rounded-lg bg-zinc-950/70 border border-white/[0.06]">
                   <div className="text-zinc-400">Classical ML ({result.classical_model_name})</div>
                   <div className="text-lg font-semibold text-white mt-0.5">
@@ -131,6 +143,28 @@ export const ScannerPage: React.FC<ScannerPageProps> = ({ onScanComplete, latest
                   <div className="text-lg font-semibold text-indigo-400 mt-0.5">
                     {(result.evidence_breakdown.hybrid_probability * 100).toFixed(1)}%
                   </div>
+                </div>
+              </div>
+
+              {/* Evidence Point Contributions */}
+              <div className="pt-2 border-t border-white/[0.06] grid grid-cols-3 gap-3 text-xs">
+                <div>
+                  <span className="text-zinc-400">ML Contribution: </span>
+                  <span className="font-semibold text-zinc-200">
+                    +{result.evidence_breakdown.ml_contribution_points} pts
+                  </span>
+                </div>
+                <div>
+                  <span className="text-zinc-400">Rule Indicators: </span>
+                  <span className="font-semibold text-zinc-200">
+                    +{result.evidence_breakdown.rule_contribution_points} pts
+                  </span>
+                </div>
+                <div>
+                  <span className="text-zinc-400">Threat Intel: </span>
+                  <span className="font-semibold text-zinc-200">
+                    +{result.evidence_breakdown.threat_intel_contribution_points} pts
+                  </span>
                 </div>
               </div>
             </div>
@@ -159,6 +193,7 @@ export const ScannerPage: React.FC<ScannerPageProps> = ({ onScanComplete, latest
             </div>
           </div>
 
+          {/* Domain & Network Intel + Threat Intelligence Providers */}
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
             <div className="soc-card p-5 space-y-3">
               <h2 className="text-sm font-semibold text-white flex items-center gap-2">
@@ -169,6 +204,9 @@ export const ScannerPage: React.FC<ScannerPageProps> = ({ onScanComplete, latest
                 <div className="p-3 rounded-lg bg-zinc-950/70 border border-white/[0.06]">
                   <div className="text-zinc-400">DNS Resolution</div>
                   <div className="font-medium text-zinc-200 mt-1">{result.domain_intelligence.dns.status}</div>
+                  <div className="text-[11px] text-zinc-500 truncate mt-0.5">
+                    {result.domain_intelligence.dns.resolved_ips.join(', ') || 'No IPs'}
+                  </div>
                 </div>
                 <div className="p-3 rounded-lg bg-zinc-950/70 border border-white/[0.06]">
                   <div className="text-zinc-400">TLS Certificate</div>
@@ -178,6 +216,9 @@ export const ScannerPage: React.FC<ScannerPageProps> = ({ onScanComplete, latest
                       ? ` (${result.domain_intelligence.ssl.ssl_days_to_expiry}d left)`
                       : ''}
                   </div>
+                  <div className="text-[11px] text-zinc-500 truncate mt-0.5">
+                    {result.domain_intelligence.ssl.ssl_issuer || 'No issuer'}
+                  </div>
                 </div>
                 <div className="p-3 rounded-lg bg-zinc-950/70 border border-white/[0.06]">
                   <div className="text-zinc-400">WHOIS Domain Age</div>
@@ -186,38 +227,118 @@ export const ScannerPage: React.FC<ScannerPageProps> = ({ onScanComplete, latest
                       ? `${result.domain_intelligence.whois.domain_age_days} days`
                       : 'Unavailable (not penalized)'}
                   </div>
+                  <div className="text-[11px] text-zinc-500 truncate mt-0.5">
+                    {result.domain_intelligence.whois.registrar || 'Registrar unavailable'}
+                  </div>
                 </div>
                 <div className="p-3 rounded-lg bg-zinc-950/70 border border-white/[0.06]">
-                  <div className="text-zinc-400">Static HTML Fetch</div>
-                  <div className="font-medium text-zinc-200 mt-1">{result.content_analysis.status}</div>
+                  <div className="text-zinc-400">MX Mail Record</div>
+                  <div className="font-medium text-zinc-200 mt-1">
+                    {result.domain_intelligence.dns.has_mx_record ? 'Present' : 'Not detected'}
+                  </div>
+                  <div className="text-[11px] text-zinc-500 mt-0.5">
+                    Public IPs only: {result.domain_intelligence.dns.all_ips_public ? 'Yes' : 'No'}
+                  </div>
                 </div>
               </div>
             </div>
 
             <div className="soc-card p-5 space-y-3">
               <h2 className="text-sm font-semibold text-white flex items-center gap-2">
-                <Globe className="h-4 w-4 text-indigo-400" />
-                Rule Indicators &amp; Threat Intelligence
+                <Radar className="h-4 w-4 text-indigo-400" />
+                Threat Intelligence &amp; Rule Indicators
               </h2>
-              <div className="text-xs space-y-2">
-                <div>
-                  <span className="text-zinc-400">Threat Intel Matches: </span>
-                  <span className="font-medium text-zinc-200">
-                    {result.threat_intelligence.matches.length > 0
-                      ? result.threat_intelligence.matches.join(', ')
-                      : 'None'}
-                  </span>
-                </div>
-                {result.evidence_breakdown.rule_indicators.length > 0 ? (
-                  <ul className="list-disc list-inside text-amber-300 space-y-1">
-                    {result.evidence_breakdown.rule_indicators.map((flag, i) => (
-                      <li key={i}>{flag}</li>
-                    ))}
-                  </ul>
-                ) : (
-                  <div className="text-zinc-400">No deterministic rule-based red flags triggered.</div>
-                )}
+              <div className="space-y-2">
+                {(result.threat_intelligence.providers || []).map((p) => (
+                  <div
+                    key={p.provider}
+                    className="flex items-center justify-between p-2.5 rounded-lg bg-zinc-950/70 border border-white/[0.06] text-xs"
+                  >
+                    <div>
+                      <div className="font-medium text-zinc-200">{p.provider}</div>
+                      <div className="text-[11px] text-zinc-400">{p.details}</div>
+                    </div>
+                    <span
+                      className={`px-2 py-0.5 rounded text-[11px] font-medium ${
+                        p.matched
+                          ? 'bg-rose-500/15 text-rose-300'
+                          : p.configured
+                          ? 'bg-emerald-500/15 text-emerald-300'
+                          : 'bg-zinc-800 text-zinc-400'
+                      }`}
+                    >
+                      {p.matched ? 'Matched' : p.status}
+                    </span>
+                  </div>
+                ))}
               </div>
+              {result.evidence_breakdown.rule_indicators.length > 0 && (
+                <ul className="list-disc list-inside text-amber-300 text-xs space-y-1 pt-1">
+                  {result.evidence_breakdown.rule_indicators.map((flag, i) => (
+                    <li key={i}>{flag}</li>
+                  ))}
+                </ul>
+              )}
+            </div>
+          </div>
+
+          {/* Opt-In Static HTML Content Inspection Panel */}
+          <div className="soc-card p-5 space-y-3">
+            <h2 className="text-sm font-semibold text-white flex items-center gap-2">
+              <FileCode className="h-4 w-4 text-indigo-400" />
+              Static HTML &amp; DOM Inspection ({result.content_analysis.status})
+            </h2>
+            {result.content_analysis.performed ? (
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
+                <div className="p-3 rounded-lg bg-zinc-950/70 border border-white/[0.06]">
+                  <div className="text-zinc-400">HTTP Status / Redirects</div>
+                  <div className="font-medium text-zinc-200 mt-1">
+                    {result.content_analysis.http_status} · {result.content_analysis.redirect_count} redirect(s)
+                  </div>
+                </div>
+                <div className="p-3 rounded-lg bg-zinc-950/70 border border-white/[0.06]">
+                  <div className="text-zinc-400">Forms / Password Fields</div>
+                  <div className="font-medium text-zinc-200 mt-1">
+                    {result.content_analysis.form_count} forms · {result.content_analysis.password_form_count} password
+                  </div>
+                </div>
+                <div className="p-3 rounded-lg bg-zinc-950/70 border border-white/[0.06]">
+                  <div className="text-zinc-400">Hidden iFrames</div>
+                  <div className="font-medium text-zinc-200 mt-1">
+                    {result.content_analysis.hidden_iframe_count}
+                  </div>
+                </div>
+                <div className="p-3 rounded-lg bg-zinc-950/70 border border-white/[0.06]">
+                  <div className="text-zinc-400">Suspicious JS Patterns</div>
+                  <div className="font-medium text-zinc-200 mt-1">
+                    {result.content_analysis.suspicious_js_patterns?.length
+                      ? result.content_analysis.suspicious_js_patterns.join(', ')
+                      : 'None'}
+                  </div>
+                </div>
+              </div>
+            ) : (
+              <p className="text-xs text-zinc-400">{result.content_analysis.limitations}</p>
+            )}
+          </div>
+
+          {/* Complete 20-Feature Lexical Telemetry Grid */}
+          <div className="soc-card p-5 space-y-3">
+            <h2 className="text-sm font-semibold text-white flex items-center gap-2">
+              <Code2 className="h-4 w-4 text-indigo-400" />
+              Extracted Lexical Features ({Object.keys(result.lexical_features || {}).length} signals)
+            </h2>
+            <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-5 gap-2.5 text-xs">
+              {Object.entries(result.lexical_features || {}).map(([key, val]) => (
+                <div key={key} className="p-2.5 rounded-lg bg-zinc-950/70 border border-white/[0.06]">
+                  <div className="text-[11px] text-zinc-400 truncate" title={key}>
+                    {key}
+                  </div>
+                  <div className="font-mono font-medium text-zinc-100 mt-0.5">
+                    {Number.isInteger(val) ? val : val.toFixed(4)}
+                  </div>
+                </div>
+              ))}
             </div>
           </div>
         </div>
