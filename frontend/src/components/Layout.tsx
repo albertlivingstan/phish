@@ -8,7 +8,7 @@ import {
   History,
   Radar,
   Search,
-  Terminal,
+  ShieldCheck,
   Users,
 } from 'lucide-react';
 import type { UserProfile } from '../types';
@@ -32,20 +32,16 @@ const navItems = [
 
 export const Layout: React.FC<LayoutProps> = ({ children, user, onLogout }) => {
   return (
-    <div className="min-h-screen flex bg-[#040705] text-emerald-50">
+    <div className="min-h-screen flex bg-[#09090b] text-zinc-100">
       {/* Sidebar */}
-      <aside className="w-64 shrink-0 border-r border-emerald-500/20 bg-[#050a07]/95 flex flex-col">
-        <div className="p-5 border-b border-emerald-500/20 flex items-center gap-3">
-          <div className="h-9 w-9 rounded-lg bg-emerald-500/15 border border-emerald-400/50 flex items-center justify-center text-emerald-400 shadow-[0_0_15px_rgba(34,197,94,0.25)]">
-            <Terminal className="h-5 w-5" />
+      <aside className="w-64 shrink-0 border-r border-white/[0.08] bg-[#0c0e12] flex flex-col">
+        <div className="p-5 border-b border-white/[0.08] flex items-center gap-3">
+          <div className="h-9 w-9 rounded-lg bg-indigo-500/15 border border-indigo-500/30 flex items-center justify-center text-indigo-400">
+            <ShieldCheck className="h-5 w-5" />
           </div>
           <div>
-            <div className="font-mono font-bold tracking-tight text-emerald-300 text-base">
-              PhishGuard_AI
-            </div>
-            <div className="font-mono text-[10px] uppercase tracking-widest text-emerald-500/80">
-              &gt; HYBRID_SOC_v1.0
-            </div>
+            <div className="font-semibold tracking-tight text-white text-sm">PhishGuard AI</div>
+            <div className="text-[11px] text-zinc-400">Threat Intelligence SOC</div>
           </div>
         </div>
 
@@ -56,10 +52,10 @@ export const Layout: React.FC<LayoutProps> = ({ children, user, onLogout }) => {
               to={to}
               end={to === '/'}
               className={({ isActive }) =>
-                `flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-mono transition-all ${
+                `flex items-center gap-3 px-3 py-2 rounded-lg text-sm font-medium transition-colors ${
                   isActive
-                    ? 'bg-emerald-500/15 text-emerald-300 border border-emerald-500/40 shadow-[0_0_12px_rgba(16,185,129,0.15)]'
-                    : 'text-zinc-400 hover:text-emerald-300 hover:bg-emerald-500/5'
+                    ? 'bg-white/[0.08] text-white border border-white/[0.08]'
+                    : 'text-zinc-400 hover:text-zinc-100 hover:bg-white/[0.04]'
                 }`
               }
             >
@@ -69,24 +65,24 @@ export const Layout: React.FC<LayoutProps> = ({ children, user, onLogout }) => {
           ))}
         </nav>
 
-        <div className="p-4 border-t border-emerald-500/20 text-xs font-mono">
+        <div className="p-4 border-t border-white/[0.08] text-xs">
           {user ? (
             <div className="flex items-center justify-between gap-2">
               <div className="truncate">
-                <div className="font-semibold text-emerald-300 truncate">{user.username}</div>
-                <div className="text-emerald-500/70 uppercase text-[10px]">{user.role}</div>
+                <div className="font-medium text-zinc-200 truncate">{user.username}</div>
+                <div className="text-zinc-500 uppercase text-[10px]">{user.role}</div>
               </div>
               <button
                 onClick={onLogout}
-                className="px-2.5 py-1 rounded bg-zinc-900 border border-emerald-500/30 hover:bg-emerald-500/15 text-emerald-300"
+                className="px-2.5 py-1 rounded bg-zinc-900 border border-white/[0.08] hover:bg-zinc-800 text-zinc-300"
               >
                 Sign out
               </button>
             </div>
           ) : (
             <div className="text-zinc-400">
-              Guest ·{' '}
-              <NavLink to="/users" className="text-emerald-400 hover:underline">
+              Guest session ·{' '}
+              <NavLink to="/users" className="text-indigo-400 hover:underline">
                 Sign in
               </NavLink>
             </div>
@@ -96,7 +92,7 @@ export const Layout: React.FC<LayoutProps> = ({ children, user, onLogout }) => {
 
       {/* Main content */}
       <main className="flex-1 min-w-0 overflow-y-auto">
-        <div className="max-w-7xl mx-auto p-6 space-y-6">{children}</div>
+        <div className="max-w-7xl mx-auto p-6 lg:p-8 space-y-6">{children}</div>
       </main>
     </div>
   );

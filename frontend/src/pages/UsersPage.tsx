@@ -48,20 +48,20 @@ export const UsersPage: React.FC<UsersPageProps> = ({ user, onAuthChange }) => {
 
         <div className="soc-card p-6 max-w-xl space-y-4">
           <div className="flex items-center gap-3">
-            <div className="p-3 rounded-lg bg-emerald-500/15 text-emerald-400">
+            <div className="p-3 rounded-lg bg-indigo-500/10 text-indigo-400">
               <Shield className="h-6 w-6" />
             </div>
             <div>
               <div className="text-lg font-bold text-white">{user.username}</div>
-              <div className="text-xs text-emerald-400 uppercase font-semibold">Role: {user.role}</div>
+              <div className="text-xs text-indigo-400 uppercase font-semibold">Role: {user.role}</div>
             </div>
           </div>
           <div className="grid grid-cols-2 gap-3 text-xs pt-2">
-            <div className="p-3 rounded bg-black/60 border border-emerald-500/20">
+            <div className="p-3 rounded bg-zinc-950/70 border border-white/[0.08]">
               <div className="text-slate-400">Email</div>
               <div className="text-slate-200 font-medium mt-0.5">{user.email}</div>
             </div>
-            <div className="p-3 rounded bg-black/60 border border-emerald-500/20">
+            <div className="p-3 rounded bg-zinc-950/70 border border-white/[0.08]">
               <div className="text-slate-400">Full Name</div>
               <div className="text-slate-200 font-medium mt-0.5">{user.full_name || '—'}</div>
             </div>
@@ -88,12 +88,12 @@ export const UsersPage: React.FC<UsersPageProps> = ({ user, onAuthChange }) => {
       </div>
 
       <div className="soc-card p-6 max-w-md space-y-5">
-        <div className="flex gap-2 p-1 rounded-lg bg-black/70 border border-emerald-500/20">
+        <div className="flex gap-2 p-1 rounded-lg bg-zinc-950 border border-white/[0.08]">
           <button
             type="button"
             onClick={() => setMode('login')}
             className={`flex-1 py-2 rounded-md text-xs font-semibold ${
-              mode === 'login' ? 'bg-emerald-500 text-black' : 'text-slate-400'
+              mode === 'login' ? 'bg-indigo-600 text-white' : 'text-slate-400'
             }`}
           >
             Sign In
@@ -102,7 +102,7 @@ export const UsersPage: React.FC<UsersPageProps> = ({ user, onAuthChange }) => {
             type="button"
             onClick={() => setMode('register')}
             className={`flex-1 py-2 rounded-md text-xs font-semibold ${
-              mode === 'register' ? 'bg-emerald-500 text-black' : 'text-slate-400'
+              mode === 'register' ? 'bg-indigo-600 text-white' : 'text-slate-400'
             }`}
           >
             Register
@@ -164,7 +164,7 @@ export const UsersPage: React.FC<UsersPageProps> = ({ user, onAuthChange }) => {
           <button
             type="submit"
             disabled={loading}
-            className="w-full py-2.5 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-black font-semibold text-sm flex items-center justify-center gap-2"
+            className="w-full py-2.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white font-semibold text-sm flex items-center justify-center gap-2"
           >
             {mode === 'login' ? <LogIn className="h-4 w-4" /> : <UserPlus className="h-4 w-4" />}
             {loading ? 'Processing...' : mode === 'login' ? 'Sign In' : 'Create Account'}

@@ -72,7 +72,7 @@ export const HistoryPage: React.FC<{ onSelectScan: (s: ScanResult) => void }> = 
         </select>
         <button
           onClick={loadHistory}
-          className="px-4 py-2 rounded-lg bg-emerald-500 text-black font-semibold text-sm"
+          className="px-4 py-2 rounded-lg bg-indigo-600 text-white font-semibold text-sm"
         >
           Search
         </button>
@@ -86,7 +86,7 @@ export const HistoryPage: React.FC<{ onSelectScan: (s: ScanResult) => void }> = 
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-left text-sm">
-              <thead className="text-xs uppercase text-slate-400 border-b border-emerald-500/20">
+              <thead className="text-xs uppercase text-slate-400 border-b border-white/[0.08]">
                 <tr>
                   <th className="py-2.5 pr-4">URL</th>
                   <th className="py-2.5 pr-4">Verdict</th>
@@ -95,9 +95,9 @@ export const HistoryPage: React.FC<{ onSelectScan: (s: ScanResult) => void }> = 
                   <th className="py-2.5 text-right">Actions</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-emerald-500/15">
+              <tbody className="divide-y divide-white/[0.06]">
                 {items.map((item) => (
-                  <tr key={item.scan_id} className="hover:bg-emerald-500/5">
+                  <tr key={item.scan_id} className="hover:bg-white/[0.02]">
                     <td className="py-3 pr-4 max-w-md truncate font-mono text-xs text-slate-200">{item.url}</td>
                     <td className="py-3 pr-4">
                       <VerdictBadge verdict={item.verdict} />
@@ -114,7 +114,7 @@ export const HistoryPage: React.FC<{ onSelectScan: (s: ScanResult) => void }> = 
                           onSelectScan(item);
                           navigate('/explainability');
                         }}
-                        className="px-2.5 py-1 rounded bg-zinc-900 hover:bg-emerald-500/15 text-xs text-emerald-300"
+                        className="px-2.5 py-1 rounded bg-zinc-900 hover:bg-indigo-500/10 text-xs text-indigo-300"
                       >
                         Inspect XAI
                       </button>
@@ -122,7 +122,7 @@ export const HistoryPage: React.FC<{ onSelectScan: (s: ScanResult) => void }> = 
                         href={api.downloadPdfReportUrl(item.scan_id)}
                         target="_blank"
                         rel="noreferrer"
-                        className="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-zinc-900 hover:bg-emerald-500/15 text-xs text-slate-200"
+                        className="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-zinc-900 hover:bg-indigo-500/10 text-xs text-slate-200"
                       >
                         <FileDown className="h-3 w-3" /> PDF
                       </a>

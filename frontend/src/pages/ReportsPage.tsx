@@ -34,11 +34,11 @@ export const ReportsPage: React.FC = () => {
             {scans.map((s) => (
               <div
                 key={s.scan_id}
-                className="flex flex-wrap items-center justify-between gap-4 p-4 rounded-lg bg-black/60 border border-emerald-500/20"
+                className="flex flex-wrap items-center justify-between gap-4 p-4 rounded-lg bg-zinc-950/70 border border-white/[0.08]"
               >
                 <div className="space-y-1 min-w-0 flex-1">
                   <div className="flex items-center gap-2">
-                    <FileText className="h-4 w-4 text-emerald-400 shrink-0" />
+                    <FileText className="h-4 w-4 text-indigo-400 shrink-0" />
                     <span className="font-mono text-xs text-slate-200 truncate">{s.url}</span>
                   </div>
                   <div className="flex items-center gap-3 text-xs text-slate-400">
@@ -51,7 +51,7 @@ export const ReportsPage: React.FC = () => {
                   href={api.downloadPdfReportUrl(s.scan_id)}
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-black font-semibold text-xs"
+                  className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white font-semibold text-xs"
                 >
                   <FileDown className="h-4 w-4" />
                   Export PDF

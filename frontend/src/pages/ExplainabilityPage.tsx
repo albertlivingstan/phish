@@ -17,14 +17,14 @@ export const ExplainabilityPage: React.FC<{ latestScan: ScanResult | null }> = (
   if (!latestScan || !latestScan.explanations) {
     return (
       <div className="soc-card p-8 text-center space-y-3">
-        <BrainCircuit className="h-10 w-10 text-emerald-400 mx-auto" />
+        <BrainCircuit className="h-10 w-10 text-indigo-400 mx-auto" />
         <h2 className="text-lg font-semibold text-white">No Active Scan Selected</h2>
         <p className="text-sm text-slate-400">
           Run a URL scan first to inspect SHAP feature attributions and LIME local decision rules.
         </p>
         <Link
           to="/scanner"
-          className="inline-block px-4 py-2 rounded-lg bg-emerald-500 text-black font-semibold text-sm"
+          className="inline-block px-4 py-2 rounded-lg bg-indigo-600 text-white font-semibold text-sm"
         >
           Go to URL Scanner
         </Link>
@@ -69,7 +69,7 @@ export const ExplainabilityPage: React.FC<{ latestScan: ScanResult | null }> = (
           </ul>
         </div>
         <div className="soc-card p-5">
-          <div className="text-xs uppercase text-emerald-400 font-semibold">Why Legitimate (Benign Signals)</div>
+          <div className="text-xs uppercase text-indigo-400 font-semibold">Why Legitimate (Benign Signals)</div>
           <ul className="mt-2 space-y-1 text-xs text-slate-300">
             {explanations.why_legitimate.length > 0 ? (
               explanations.why_legitimate.map((r, i) => <li key={i}>• {r}</li>)
@@ -88,11 +88,11 @@ export const ExplainabilityPage: React.FC<{ latestScan: ScanResult | null }> = (
         <div className="h-80">
           <ResponsiveContainer width="100%" height="100%">
             <BarChart data={shapData} layout="vertical" margin={{ left: 130, right: 20 }}>
-              <CartesianGrid strokeDasharray="3 3" stroke="#14532d" />
+              <CartesianGrid strokeDasharray="3 3" stroke="#27272a" />
               <XAxis type="number" stroke="#94a3b8" fontSize={12} />
               <YAxis type="category" dataKey="name" stroke="#cbd5e1" fontSize={12} width={125} />
               <Tooltip
-                contentStyle={{ backgroundColor: '#050a07', borderColor: '#166534', borderRadius: 8 }}
+                contentStyle={{ backgroundColor: '#111318', borderColor: '#27272a', borderRadius: 8 }}
               />
               <Bar dataKey="shap" name="SHAP Impact">
                 {shapData.map((entry, idx) => (
@@ -112,10 +112,10 @@ export const ExplainabilityPage: React.FC<{ latestScan: ScanResult | null }> = (
             {explanations.lime.top_rules.map((item, i) => (
               <div
                 key={i}
-                className="flex items-center justify-between p-2.5 rounded bg-black/60 border border-emerald-500/20 text-xs"
+                className="flex items-center justify-between p-2.5 rounded bg-zinc-950/70 border border-white/[0.08] text-xs"
               >
                 <span className="font-mono text-slate-200">{item.rule}</span>
-                <span className={item.weight >= 0 ? 'text-rose-400 font-semibold' : 'text-emerald-400 font-semibold'}>
+                <span className={item.weight >= 0 ? 'text-rose-400 font-semibold' : 'text-indigo-400 font-semibold'}>
                   {item.weight >= 0 ? '+' : ''}
                   {item.weight.toFixed(4)}
                 </span>
