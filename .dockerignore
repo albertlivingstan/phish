@@ -1,0 +1,13 @@
+.git
+.venv
+venv
+__pycache__
+*.pyc
+.pytest_cache
+frontend/node_modules
+frontend/dist
+.mongo_data
+.env
+ml/datasets/raw/*.csv
+ml/datasets/raw/*.txt
+ml/datasets/processed/*.parquet
