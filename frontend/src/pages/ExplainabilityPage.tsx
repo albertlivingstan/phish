@@ -1,5 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
+import { motion } from 'framer-motion';
 import {
   Bar,
   BarChart,
@@ -41,7 +42,12 @@ export const ExplainabilityPage: React.FC<{ latestScan: ScanResult | null }> = (
   }));
 
   return (
-    <div className="space-y-6">
+    <motion.div
+      initial={{ opacity: 0, y: 8 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.3 }}
+      className="space-y-6"
+    >
       <div>
         <h1 className="text-2xl font-bold text-white tracking-tight">Explainable AI (SHAP & LIME)</h1>
         <p className="text-sm text-slate-400 font-mono truncate">{latestScan.url}</p>
@@ -136,6 +142,6 @@ export const ExplainabilityPage: React.FC<{ latestScan: ScanResult | null }> = (
           </ul>
         </div>
       </div>
-    </div>
+    </motion.div>
   );
 };

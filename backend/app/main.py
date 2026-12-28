@@ -26,7 +26,7 @@ from app.api.routes_scan import router as scan_router
 from app.api.routes_threat_intel import router as threat_intel_router
 from app.core.config import get_settings
 from app.core.logging import setup_logging
-from app.database.mongodb import close_mongo_connection, connect_to_mongo
+from app.database.mongodb import close_mongo_connection, connect_to_mongo, get_database_mode
 from app.models.hybrid_predictor import HybridPredictorService
 
 logger = logging.getLogger("phishguard.main")
@@ -84,6 +84,7 @@ def create_app() -> FastAPI:
         return JSONResponse({
             "status": "ok",
             "app": settings.APP_NAME,
+            "database_mode": get_database_mode(),
             "models_loaded": predictor.loaded,
             "classical_model": predictor.best_ml_name if predictor.loaded else None,
             "model_version": settings.ACTIVE_MODEL_VERSION,

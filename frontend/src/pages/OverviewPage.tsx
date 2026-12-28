@@ -12,6 +12,7 @@ import {
   YAxis,
 } from 'recharts';
 import { api } from '../api/client';
+import { AnimatedCounter } from '../components/AnimatedCounter';
 import { VerdictBadge } from '../components/RiskBadge';
 import type { AnalyticsOverview } from '../types';
 
@@ -29,7 +30,7 @@ export const OverviewPage: React.FC = () => {
   }, []);
 
   if (loading) {
-    return <div className="text-zinc-400 text-sm">Loading SOC telemetry...</div>;
+    return <div className="text-zinc-400 text-sm animate-pulse">Loading SOC telemetry...</div>;
   }
 
   if (error) {
@@ -49,16 +50,16 @@ export const OverviewPage: React.FC = () => {
 
   return (
     <motion.div
-      initial={{ opacity: 0, y: 6 }}
+      initial={{ opacity: 0, y: 8 }}
       animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.25 }}
+      transition={{ duration: 0.3 }}
       className="space-y-6"
     >
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
           <h1 className="text-2xl font-semibold text-white tracking-tight">SOC Overview</h1>
           <p className="text-sm text-zinc-400 mt-1">
-            Real-time phishing detection telemetry from MongoDB scan history.
+            Real-time phishing detection telemetry and threat trend analytics.
           </p>
         </div>
         <Link
@@ -70,20 +71,34 @@ export const OverviewPage: React.FC = () => {
       </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        {stats.map(({ label, value, icon: Icon, color }) => (
-          <div key={label} className="soc-card p-5 flex items-center justify-between">
+        {stats.map(({ label, value, icon: Icon, color }, idx) => (
+          <motion.div
+            key={label}
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: idx * 0.07, duration: 0.3 }}
+            whileHover={{ y: -2 }}
+            className="soc-card p-5 flex items-center justify-between transition-shadow hover:shadow-lg"
+          >
             <div>
               <div className="text-xs font-medium text-zinc-400">{label}</div>
-              <div className="text-3xl font-semibold text-white mt-1">{value}</div>
+              <div className="text-3xl font-semibold text-white mt-1">
+                <AnimatedCounter value={value} />
+              </div>
             </div>
             <div className={`p-2.5 rounded-lg bg-zinc-900 border border-white/[0.06] ${color}`}>
               <Icon className="h-5 w-5" />
             </div>
-          </div>
+          </motion.div>
         ))}
       </div>
 
-      <div className="soc-card p-6">
+      <motion.div
+        initial={{ opacity: 0, y: 12 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ delay: 0.25, duration: 0.35 }}
+        className="soc-card p-6"
+      >
         <h2 className="text-sm font-semibold text-white mb-4">Daily Detection Trends</h2>
         {data && data.daily_trends.length > 0 ? (
           <div className="h-72">
@@ -104,9 +119,14 @@ export const OverviewPage: React.FC = () => {
             No scans recorded yet. Run a URL scan to populate real detection trends.
           </div>
         )}
-      </div>
+      </motion.div>
 
-      <div className="soc-card p-6">
+      <motion.div
+        initial={{ opacity: 0, y: 12 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ delay: 0.35, duration: 0.35 }}
+        className="soc-card p-6"
+      >
         <div className="flex items-center justify-between mb-4">
           <h2 className="text-sm font-semibold text-white">Recent Security Scans</h2>
           <Link to="/history" className="text-xs text-indigo-400 hover:underline">
@@ -126,7 +146,7 @@ export const OverviewPage: React.FC = () => {
               </thead>
               <tbody className="divide-y divide-white/[0.06]">
                 {data.recent_scans.map((s) => (
-                  <tr key={s.scan_id} className="hover:bg-white/[0.02]">
+                  <tr key={s.scan_id} className="hover:bg-white/[0.02] transition-colors">
                     <td className="py-3 pr-4 max-w-md truncate font-mono text-xs text-zinc-200">{s.url}</td>
                     <td className="py-3 pr-4">
                       <VerdictBadge verdict={s.verdict} />
@@ -141,7 +161,7 @@ export const OverviewPage: React.FC = () => {
         ) : (
           <div className="text-sm text-zinc-400 py-6">No recent scans available.</div>
         )}
-      </div>
+      </motion.div>
     </motion.div>
   );
 };
